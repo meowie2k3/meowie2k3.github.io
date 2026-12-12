@@ -1,12 +1,16 @@
-# GitHub folder
-.github/
+# Keep Copilot repository instructions versioned; ignore other GitHub files.
+!.github/
+.github/*
+!.github/copilot-instructions.md
 
 # OS files
 .DS_Store
 Thumbs.db
 
 # Editor files
-.vscode/
+!.vscode/
+.vscode/*
+!.vscode/mcp.json
 .idea/
 *.swp
 *.swo

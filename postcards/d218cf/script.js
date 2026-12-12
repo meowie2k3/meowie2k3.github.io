@@ -78,7 +78,7 @@
             if (p >= 99) {
                 clearInterval(loadTimer);
                 $('loadEmoji').textContent = '🐌';
-                msg.textContent = 'Kẹt ở 99% rồi... Mạng nhà ai vậy trời!';
+                msg.textContent = 'Kẹt ở 99% rồi... Nhà mạng 4 chữ hả má!';
                 boost.hidden = false; boost.classList.add('pulse');
             }
         }, 90);
@@ -130,22 +130,22 @@
     }
 
     // ---- Step 3: scratch card
-    let scratchReady = false, finished = false;
+    let scratchReady = false, finished = false, scratchWidth, scratchHeight;
     function setupScratch() {
         const box = $('scratch'), cv = $('scratchCanvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
         box.classList.remove('done');
         const dpr = window.devicePixelRatio || 1;
-        const rect = box.getBoundingClientRect();
-        cv.width = rect.width * dpr; cv.height = rect.height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const g = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        scratchWidth = cv.clientWidth; scratchHeight = cv.clientHeight;
+        cv.width = scratchWidth * dpr; cv.height = scratchHeight * dpr;
+        ctx.setTransform(cv.width / scratchWidth, 0, 0, cv.height / scratchHeight, 0, 0);
+        const g = ctx.createLinearGradient(0, 0, scratchWidth, scratchHeight);
         g.addColorStop(0, '#c9ced6'); g.addColorStop(0.5, '#eef0f4'); g.addColorStop(1, '#aab0bb');
         ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = g; ctx.fillRect(0, 0, rect.width, rect.height);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, scratchWidth, scratchHeight);
         ctx.fillStyle = '#6b7280';
         ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('👆 CÀO VÀO ĐÂY 👆', rect.width / 2, rect.height / 2);
+        ctx.fillText('👆 CÀO VÀO ĐÂY 👆', scratchWidth / 2, scratchHeight / 2);
         ctx.globalCompositeOperation = 'destination-out';
         $('scratchMsg').textContent = 'Cào được 0%';
         finished = false;
@@ -153,7 +153,10 @@
         scratchReady = true;
 
         let drawing = false, last = null;
-        const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+        const pos = e => {
+            const r = cv.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * scratchWidth / r.width, y: (e.clientY - r.top) * scratchHeight / r.height };
+        };
         function scratchTo(p) {
             ctx.lineWidth = 36; ctx.lineCap = 'round';
             ctx.beginPath();
