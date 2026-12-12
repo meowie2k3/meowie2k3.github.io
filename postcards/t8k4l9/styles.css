@@ -133,6 +133,45 @@ h1 em { color: var(--wine); font-weight: 400; }
 .signature em { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; }
 .inside-footer { margin: auto 0 0; padding-top: 48px; color: #987b7c; font-size: 0.55rem; font-weight: 600; line-height: 1.8; letter-spacing: 0.12em; }
 .inside-footer span { color: var(--rose); font-size: 0.9rem; }
+.music { width: 100%; margin-top: 24px; padding: 18px; border: 1px solid #ead8d0; background: #f9f0e9; }
+.music-label { margin: 0 0 8px; color: var(--rose); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; }
+.music h2 { margin: 0; color: var(--wine-dark); font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; font-weight: 400; }
+.music-artist { margin: 4px 0 14px; color: #70575a; font-size: 0.78rem; }
+.music audio { width: min(100%, 400px); }
+.music-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 20px 8px 8px;
+    border: 1px solid #e3c6bd;
+    border-radius: 50px;
+    color: var(--wine);
+    background: var(--paper);
+    font: 600 0.78rem 'Be Vietnam Pro', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(89, 46, 54, 0.1);
+}
+.music-button[hidden] { display: none; }
+.music-button:hover { border-color: var(--rose); }
+.music-button:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+.music-disc {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 3px solid #d5a5a1;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, #4c1d2d 0 3px, #73374a 4px 5px);
+    color: var(--wine-dark);
+    animation: record-spin 5s linear infinite paused;
+}
+.music-disc span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: var(--gold); font-size: 1rem; }
+.music-button[aria-pressed="true"] .music-disc { animation-play-state: running; }
+@keyframes record-spin { to { transform: rotate(360deg); } }
+.music-hint { margin: 10px 0 0; color: #70575a; font-size: 0.75rem; line-height: 1.6; }
+.music-link { margin: 12px 0 0; font-size: 0.75rem; line-height: 1.6; }
+.music-link a { color: var(--wine); }
+.music-link a:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 .page-footer { margin: 24px 0 0; text-align: center; color: #987b7c; font-size: 0.55rem; font-weight: 600; letter-spacing: 0.15em; }
 .page-footer span { color: var(--rose); }
 
@@ -151,6 +190,6 @@ h1 em { color: var(--wine); font-weight: 400; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cover-heart { animation: none; }
+    .cover-heart, .music-disc { animation: none; }
     .love-note summary { transition: none; }
 }
