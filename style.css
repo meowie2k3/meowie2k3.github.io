@@ -170,11 +170,11 @@ body {
 }
 
 /* Card Color Variants */
-.card-greetings:hover {
+.card-postcards:hover {
     border-color: var(--accent-pink);
 }
 
-.card-greetings .card-arrow {
+.card-postcards .card-arrow {
     color: var(--accent-pink);
 }
 

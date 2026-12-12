@@ -10,12 +10,13 @@ meowie2k3.github.io/
 ├── style.css           # Main stylesheet
 ├── main.js            # Main JavaScript
 │
-├── greetings/         # 💐 Greetings & Cards
-│   ├── index.html     # Greetings listing page
-│   └── khue-2010/     # Vietnamese Women's Day card
-│       ├── index.html
-│       ├── styles.css
-│       └── script.js
+├── postcards/         # 💌 Custom online postcards (side project)
+│   ├── index.html     # Landing page only (no card list)
+│   ├── 7kq2xm/        # One standalone postcard per random ID (Christmas)
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   └── script.js
+│   └── d218cf/        # Birthday meme card (multi-step interactive)
 │
 ├── projects/          # 🚀 Projects
 │   └── index.html     # Projects listing (coming soon)
@@ -30,7 +31,7 @@ meowie2k3.github.io/
 ## 🚀 Live URLs
 
 - **Home**: `https://meowie2k3.github.io/`
-- **Greetings**: `https://meowie2k3.github.io/greetings/`
+- **Postcards**: `https://meowie2k3.github.io/postcards/` (individual cards at `/postcards/<id>/`)
 - **Projects**: `https://meowie2k3.github.io/projects/`
 - **Portfolio**: `https://meowie2k3.github.io/portfolio/`
 - **Blog**: `https://meowie2k3.github.io/blog/`
@@ -56,11 +57,11 @@ To add a new section (e.g., "Photos"):
 
 The navigation card will automatically appear on the home page!
 
-### Adding a New Greeting Card
+### Adding a New Postcard
 
-1. Create a new folder in `greetings/` (e.g., `greetings/birthday-card/`)
-2. Add your HTML, CSS, and JS files
-3. Update `greetings/index.html` to include a link to your new card
+1. Generate a short random ID (e.g. `openssl rand -hex 3`) and create `postcards/<id>/`
+2. Add standalone `index.html`, `styles.css`, `script.js` (copy an existing card as a starting point); include `<meta name="robots" content="noindex">`
+3. Do not link it from anywhere; the card is reachable only via its URL
 
 ## 🎨 Customization
 

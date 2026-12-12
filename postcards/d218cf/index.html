@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>⚠️ Có thư khẩn cho Anh Thư</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Bangers&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="bg-emojis" aria-hidden="true"></div>
+
+    <main class="desktop">
+        <aside class="side side-left" aria-hidden="true">
+            <div class="meme-sticker s1"><span>🗿</span><b>CHỐT ĐƠN</b></div>
+            <div class="meme-sticker s2"><span>🐸</span><b>NHƯNG MÀ<br>CÓ BÁNH</b></div>
+        </aside>
+
+        <section class="window" id="window">
+            <header class="titlebar">
+                <span class="title" id="winTitle">BirthdayOS.exe</span>
+                <span class="dots"><i>_</i><i>▢</i><i class="x">✕</i></span>
+            </header>
+
+            <div class="progress-steps" id="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+            <div class="screen-wrap">
+                <!-- Step 0: identity check with a button that runs away -->
+                <div class="screen active" data-step="0">
+                    <div class="big-emoji">🕵️</div>
+                    <h1>XÁC MINH DANH TÍNH</h1>
+                    <p>Hệ thống phát hiện có một món quà đang chờ.<br>Bạn có phải <b>Nguyễn Đặng Anh Thư</b>?</p>
+                    <div class="btn-row dodge-zone" id="dodgeZone">
+                        <button class="btn btn-yes" id="btnYes" type="button">Đúng rồi 😎</button>
+                        <button class="btn btn-no" id="btnNo" type="button">Không 🙄</button>
+                    </div>
+                    <p class="small" id="dodgeMsg">Chọn thật thà nha, hệ thống đang nhìn.</p>
+                </div>
+
+                <!-- Step 1: loading bar stuck at 99% -->
+                <div class="screen" data-step="1">
+                    <div class="big-emoji" id="loadEmoji">⏳</div>
+                    <h1>ĐANG TẢI LỜI CHÚC...</h1>
+                    <div class="bar"><div class="bar-fill" id="barFill"></div><span id="barText">0%</span></div>
+                    <p class="small" id="loadMsg">Đang kết nối với vũ trụ...</p>
+                    <button class="btn btn-boost" id="btnBoost" type="button" hidden>🚀 Bấm liên tục để tăng tốc!</button>
+                </div>
+
+                <!-- Step 2: trick candles -->
+                <div class="screen" data-step="2">
+                    <h1>THỔI NẾN ĐI NÀO 🎂</h1>
+                    <p class="small" id="candleMsg">Chạm từng cây nến để thổi tắt. (Nghe nói có cây hơi cứng đầu.)</p>
+                    <div class="cake">
+                        <div class="candles" id="candles"></div>
+                        <div class="cake-top"></div>
+                        <div class="cake-mid"></div>
+                        <div class="cake-bot"></div>
+                    </div>
+                </div>
+
+                <!-- Step 3: scratch card -->
+                <div class="screen" data-step="3">
+                    <h1>VÉ SỐ MAY MẮN 🎟️</h1>
+                    <p class="small">Cào thật mạnh tay để xem điều ước của hệ thống dành cho bạn.</p>
+                    <div class="scratch" id="scratch">
+                        <div class="scratch-content">
+                            <p class="wish-title">CHÚC MỪNG SINH NHẬT, ANH THƯ!</p>
+                            <p>Chúc bạn tuổi mới xinh hơn, giàu hơn, deadline ít hơn, và đừng ai dám gọi bạn là "bà cô" khi bạn còn đang đẹp thế này.</p>
+                            <p>Mong ví luôn đầy, crush luôn rep trong 3 giây, và cân nặng thì luôn "đang lỗi hệ thống" mỗi khi lên cân.</p>
+                        </div>
+                        <canvas id="scratchCanvas"></canvas>
+                    </div>
+                    <p class="small" id="scratchMsg">Cào được 0%</p>
+                </div>
+
+                <!-- Step 4: finale -->
+                <div class="screen" data-step="4">
+                    <div class="stamp" id="belated"></div>
+                    <h1>QUÀ CỦA BẠN ĐÂY 🎁</h1>
+                    <div class="meme-row">
+                        <div class="meme"><span>🙅</span><b>Tuổi mới: ngại</b></div>
+                        <div class="meme"><span>🧋</span><b>Trà sữa: chốt</b></div>
+                    </div>
+                    <button class="btn btn-gift" id="btnGift" type="button">🎁 Bấm để nhận quà</button>
+                    <p class="gift-result" id="giftResult" hidden></p>
+                    <button class="btn btn-replay" id="btnReplay" type="button" hidden>🔁 Chơi lại từ đầu</button>
+                    <p class="sign">— Minh Huy 🫡</p>
+                </div>
+            </div>
+        </section>
+
+        <aside class="side side-right" aria-hidden="true">
+            <div class="meme-sticker s3"><span>🐈</span><b>HAPPY<br>BIRTHDAY</b></div>
+            <div class="meme-sticker s4"><span>💅</span><b>SLAY<br>THE DAY</b></div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

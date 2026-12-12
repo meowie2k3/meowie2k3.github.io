@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gửi Khuê 🎄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Dancing+Script:wght@600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="lights" aria-hidden="true"></div>
+
+    <main class="stage">
+        <section class="countdown-panel" aria-label="Đếm ngược đến Giáng sinh">
+            <p class="countdown-label" id="countdownLabel">Còn bao lâu nữa đến Giáng sinh?</p>
+            <div class="countdown" id="countdown">
+                <div class="unit"><span id="cdDays">--</span><small>ngày</small></div>
+                <div class="unit"><span id="cdHours">--</span><small>giờ</small></div>
+                <div class="unit"><span id="cdMins">--</span><small>phút</small></div>
+                <div class="unit"><span id="cdSecs">--</span><small>giây</small></div>
+            </div>
+        </section>
+
+        <section class="card-area">
+            <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letter">
+                <span class="env-back"></span>
+                <span class="letter-peek"></span>
+                <span class="env-front"></span>
+                <span class="env-flap"></span>
+                <span class="seal">❤</span>
+                <span class="env-to">Gửi Khuê</span>
+            </button>
+            <p class="hint" id="hint">Chạm vào phong thư để mở nhé 💌</p>
+
+            <article class="letter" id="letter" aria-hidden="true">
+                <h1>Gửi Thụy Khuê của anh,</h1>
+                <p>Giáng sinh lại về rồi em ạ. Ngoài kia phố lên đèn, gió se lạnh, còn anh thì chỉ nghĩ đến một điều: may mắn biết bao khi có em ở bên.</p>
+                <p>Cảm ơn em vì những ngày bình thường nhất, một tin nhắn, một cái ôm, một nụ cười, mà lại trở thành những ngày anh nhớ nhất. Cảm ơn em đã kiên nhẫn với anh, đã thương anh, và đã làm cho mọi thứ xung quanh anh dịu dàng hơn.</p>
+                <p>Mùa Giáng sinh này, anh không ước gì to lớn cả. Anh chỉ ước em luôn khỏe mạnh, luôn vui, và mình sẽ còn có thật nhiều mùa Noel như thế này cùng nhau.</p>
+                <p>Giáng sinh an lành, em yêu nhé. Anh thương em nhiều lắm. 🎄</p>
+                <p class="sign">Của em, Minh Huy</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

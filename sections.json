@@ -1,9 +1,9 @@
 [
     {
-        "name": "greetings",
-        "icon": "💐",
-        "title": "Greetings",
-        "description": "Special messages and greeting cards",
+        "name": "postcards",
+        "icon": "💌",
+        "title": "Postcards",
+        "description": "Custom online postcards for special moments",
         "color": "pink"
     },
     {

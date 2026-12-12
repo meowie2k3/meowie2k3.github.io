@@ -1,0 +1,248 @@
+:root {
+    --yellow: #ffe14d;
+    --pink: #ff5fa2;
+    --cyan: #3fd5ff;
+    --ink: #1c1c28;
+    --win: #fdfbf3;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--yellow);
+    background-image: radial-gradient(var(--ink) 1.5px, transparent 1.6px);
+    background-size: 22px 22px;
+    overflow-x: hidden;
+}
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+.bg-emojis { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.bg-emojis span { position: absolute; font-size: 2rem; opacity: 0.35; animation: drift linear infinite; }
+@keyframes drift {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-20vh) rotate(360deg); }
+}
+
+/* Mobile-first: the window fills the screen */
+.desktop {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+}
+.side { display: none; }
+
+.window {
+    width: 100%;
+    max-width: 520px;
+    background: var(--win);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 var(--ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.window.shake { animation: shake 0.4s; }
+@keyframes shake {
+    20% { transform: translateX(-8px) rotate(-1deg); }
+    40% { transform: translateX(8px) rotate(1deg); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+
+.titlebar {
+    background: linear-gradient(90deg, var(--pink), #b46bff);
+    color: #fff;
+    border-bottom: 3px solid var(--ink);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+.dots i {
+    display: inline-block;
+    width: 22px; height: 22px;
+    margin-left: 4px;
+    background: var(--win);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    text-align: center;
+    font-style: normal;
+    line-height: 18px;
+    font-size: 0.75rem;
+}
+.dots i.x { background: #ff6b6b; }
+
+.progress-steps { display: flex; gap: 6px; padding: 12px 16px 0; }
+.progress-steps i { flex: 1; height: 8px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; }
+.progress-steps i.on { background: var(--cyan); }
+
+.screen-wrap { position: relative; flex: 1; display: flex; }
+.screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 20px 18px 28px;
+    position: relative;
+}
+.screen.active { display: flex; animation: pop 0.45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop {
+    from { transform: scale(0.7) rotate(-3deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+h1 {
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+}
+p { line-height: 1.5; }
+.small { font-size: 0.85rem; opacity: 0.75; min-height: 1.3em; }
+.big-emoji { font-size: 4.5rem; animation: wobble 1.6s ease-in-out infinite; }
+@keyframes wobble { 50% { transform: rotate(-8deg) scale(1.08); } }
+
+.btn {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 12px 20px;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    touch-action: manipulation;
+}
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-yes { background: #7dff9a; }
+.btn-no { background: #ff9a9a; }
+.btn-boost { background: var(--yellow); }
+.btn-gift { background: var(--pink); color: #fff; font-size: 1.2rem; }
+.btn-replay { background: var(--cyan); }
+.btn-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; position: relative; width: 100%; min-height: 110px; align-items: center; }
+.btn-no.fleeing { position: fixed; z-index: 20; transition: left 0.15s, top 0.15s; }
+
+/* Loading bar */
+.bar {
+    position: relative;
+    width: 100%;
+    height: 38px;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    width: 0;
+    background: repeating-linear-gradient(45deg, var(--cyan) 0 14px, #8be8ff 14px 28px);
+    transition: width 0.25s;
+}
+.bar span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.btn-boost.pulse { animation: pulse 0.6s infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+
+/* Cake + candles */
+.cake { width: 240px; margin-top: 8px; }
+.candles { display: flex; justify-content: space-around; padding: 0 22px; height: 78px; align-items: flex-end; }
+.candle { position: relative; width: 14px; height: 46px; background: repeating-linear-gradient(#fff 0 8px, var(--pink) 8px 16px); border: 2px solid var(--ink); border-radius: 4px; cursor: pointer; touch-action: manipulation; }
+.candle::before { content: ""; position: absolute; left: -16px; right: -16px; top: -30px; bottom: 0; } /* bigger tap target */
+.flame { position: absolute; left: 50%; top: -26px; width: 16px; height: 24px; margin-left: -8px; background: radial-gradient(circle at 50% 70%, #fff6a0, #ff9f1c 70%); border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; transform-origin: bottom; animation: flicker 0.25s infinite alternate; pointer-events: none; }
+.candle.out .flame { display: none; }
+.candle.out::after { content: "💨"; position: absolute; left: 50%; top: -32px; transform: translateX(-50%); font-size: 1.1rem; animation: smoke 0.8s forwards; pointer-events: none; }
+@keyframes flicker { to { transform: scale(1.1, 0.92) rotate(3deg); } }
+@keyframes smoke { to { opacity: 0; transform: translate(-50%, -20px); } }
+.cake-top { height: 30px; background: #fff; border: 3px solid var(--ink); border-radius: 12px 12px 0 0; }
+.cake-mid { height: 40px; background: var(--pink); border: 3px solid var(--ink); border-top: 0; }
+.cake-bot { height: 34px; background: #b9835a; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 12px 12px; }
+
+/* Scratch card */
+.scratch {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    min-height: 250px;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+}
+.scratch-content { padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; font-family: 'Patrick Hand', cursive; font-size: 1.25rem; line-height: 1.35; }
+.wish-title { font-family: 'Bangers', cursive; font-size: 1.7rem; color: var(--pink); }
+.scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity 0.6s; }
+.scratch.done canvas { opacity: 0; pointer-events: none; }
+
+/* Finale */
+.stamp {
+    position: absolute;
+    top: 34px; right: 10px;
+    transform: rotate(12deg);
+    border: 3px solid #e63946;
+    color: #e63946;
+    font-family: 'Bangers', cursive;
+    font-size: 1.1rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+    max-width: 55%;
+    animation: stamp 0.5s 0.3s both;
+}
+@keyframes stamp { from { transform: scale(3) rotate(12deg); opacity: 0; } to { transform: scale(1) rotate(12deg); opacity: 0.9; } }
+.meme-row { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
+.meme { width: 130px; background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 10px 6px; display: flex; flex-direction: column; gap: 6px; box-shadow: 4px 4px 0 var(--ink); }
+.meme:nth-child(1) { transform: rotate(-3deg); }
+.meme:nth-child(2) { transform: rotate(3deg); }
+.meme span { font-size: 3rem; }
+.meme b { font-family: 'Bangers', cursive; font-weight: 400; font-size: 1.15rem; letter-spacing: 0.04em; }
+.gift-result { font-family: 'Patrick Hand', cursive; font-size: 1.3rem; max-width: 380px; }
+.sign { font-family: 'Patrick Hand', cursive; font-size: 1.3rem; }
+
+/* Laptop: floating meme stickers either side of the window */
+@media (min-width: 900px) {
+    .desktop { align-items: center; gap: 40px; padding: 40px; }
+    .window { max-width: 600px; min-height: 620px; max-height: 760px; }
+    .screen { padding: 30px 40px 36px; }
+    h1 { font-size: 2.6rem; }
+    .side { display: flex; flex-direction: column; justify-content: center; gap: 40px; width: 170px; }
+    .meme-sticker {
+        background: #fff;
+        border: 3px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 5px 5px 0 var(--ink);
+        padding: 14px 10px;
+        text-align: center;
+        display: flex; flex-direction: column; gap: 6px;
+        animation: bob 3s ease-in-out infinite;
+    }
+    .meme-sticker span { font-size: 4rem; }
+    .meme-sticker b { font-family: 'Bangers', cursive; font-weight: 400; font-size: 1.3rem; letter-spacing: 0.05em; }
+    .s1 { transform: rotate(-6deg); }
+    .s2 { transform: rotate(5deg); animation-delay: -1s; }
+    .s3 { transform: rotate(6deg); animation-delay: -2s; }
+    .s4 { transform: rotate(-5deg); animation-delay: -0.5s; }
+    .cake { width: 280px; }
+}
+@keyframes bob { 50% { translate: 0 -10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .big-emoji, .meme-sticker, .bg-emojis span, .flame, .btn-boost.pulse { animation: none; }
+}
